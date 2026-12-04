@@ -4,8 +4,8 @@ import { FeaturedAlbumRow } from "@/components/FeaturedAlbumRow";
 export function FeaturedAlbums() {
   return (
     <section id="posters" className="relative border-t border-ivory/10 bg-[#0a0a0a]">
-      <div className="mx-auto max-w-[1600px] px-4 py-16 md:px-8 md:py-24">
-        <div className="flex flex-col gap-6 pb-6 md:flex-row md:items-end md:justify-between">
+      <div className="mx-auto max-w-[1600px] px-4 py-12 md:px-8 md:py-16">
+        <div className="flex flex-col gap-4 pb-5 md:flex-row md:items-end md:justify-between">
           <div>
             <div className="flex items-center gap-3">
               <span className="meta text-ivory/40">SECTION 02</span>
@@ -17,7 +17,7 @@ export function FeaturedAlbums() {
             </h2>
           </div>
           <p className="max-w-[36ch] font-heading text-[11px] uppercase leading-relaxed tracking-[0.18em] text-ivory/45 md:text-right">
-            Five records that never leave the counter. Sleeve, pressing and the reason it stays.
+            Our top 5 records that never leave the counter.
           </p>
         </div>
 
