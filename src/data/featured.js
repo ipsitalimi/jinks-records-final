@@ -9,6 +9,9 @@ import { ASSETS } from "@/data/assets";
 export const FEATURED = [
   {
     id: "rumours",
+    cat: "JNK-F1",
+    price: 36,
+    format: "LP · featured selection",
     label: "Essential listening / 01",
     artist: "Fleetwood Mac",
     title: "Rumours",
@@ -22,6 +25,9 @@ export const FEATURED = [
   },
   {
     id: "disintegration",
+    cat: "JNK-F2",
+    price: 34,
+    format: "LP · featured selection",
     label: "Essential listening / 02",
     artist: "The Cure",
     title: "Disintegration",
@@ -35,6 +41,9 @@ export const FEATURED = [
   },
   {
     id: "paranoid",
+    cat: "JNK-F3",
+    price: 32,
+    format: "LP · featured selection",
     label: "Essential listening / 03",
     artist: "Black Sabbath",
     title: "Paranoid",
@@ -48,6 +57,9 @@ export const FEATURED = [
   },
   {
     id: "definitely-maybe",
+    cat: "JNK-F4",
+    price: 35,
+    format: "LP · featured selection",
     label: "Essential listening / 04",
     artist: "Oasis",
     title: "Definitely Maybe",
@@ -61,6 +73,9 @@ export const FEATURED = [
   },
   {
     id: "in-utero",
+    cat: "JNK-F5",
+    price: 33,
+    format: "LP · featured selection",
     label: "Essential listening / 05",
     artist: "Nirvana",
     title: "In Utero",
