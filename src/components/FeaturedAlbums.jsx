@@ -22,9 +22,18 @@ export function FeaturedAlbums() {
         </div>
 
         <div className="mt-4 md:mt-8">
-          {FEATURED.map((album) => (
-            <FeaturedAlbumRow key={album.id} album={album} />
-          ))}
+          <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:hidden">
+            {FEATURED.map((album) => (
+              <div key={album.id} className="w-[88vw] flex-none snap-start">
+                <FeaturedAlbumRow album={album} />
+              </div>
+            ))}
+          </div>
+          <div className="hidden md:block">
+            {FEATURED.map((album) => (
+              <FeaturedAlbumRow key={album.id} album={album} />
+            ))}
+          </div>
         </div>
       </div>
     </section>
