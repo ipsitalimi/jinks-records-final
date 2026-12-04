@@ -1,7 +1,14 @@
 import { Image } from "@/components/ui/image";
 import { cn } from "@/lib/utils";
+import { useSite, formatPrice } from "@/lib/store";
 
 export function FeaturedAlbumRow({ album }) {
+  const { add, openBag } = useSite();
+  const handleAdd = () => {
+    add(album.id);
+    openBag();
+  };
+
   return (
     <article
       className={cn(
@@ -53,6 +60,12 @@ export function FeaturedAlbumRow({ album }) {
         <p className="mt-6 max-w-[48ch] font-body text-[13px] leading-relaxed text-ivory/45 md:text-[14px]">
           {album.note}
         </p>
+        <div className="mt-7 flex items-center gap-5">
+          <button type="button" onClick={handleAdd} className="border border-ivory/35 px-5 py-3 font-heading text-[10px] uppercase tracking-[0.28em] text-ivory/85 transition-colors hover:border-amber hover:text-amber">
+            Add to bag
+          </button>
+          <span className="font-display text-lg text-ivory/65">{formatPrice(album.price)}</span>
+        </div>
       </div>
     </article>
   );
