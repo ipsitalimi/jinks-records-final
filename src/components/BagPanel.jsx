@@ -84,10 +84,12 @@ export function BagPanel() {
                       <button
                         type="button"
                         onClick={() => {
+                          if (!recordsById[record.id]) return;
                           closeBag();
                           openRecord(record.id);
                         }}
-                        className="h-[86px] w-[62px] shrink-0 overflow-hidden bg-[#111] ring-1 ring-ivory/10"
+                        disabled={!recordsById[record.id]}
+                        className="h-[86px] w-[62px] shrink-0 overflow-hidden bg-[#111] ring-1 ring-ivory/10 disabled:cursor-default"
                         style={{ aspectRatio: "auto" }}
                         aria-label={`Open ${record.title}`}
                       >
