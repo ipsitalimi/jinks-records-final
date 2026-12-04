@@ -52,12 +52,29 @@ export function OffTheShelf() {
         </div>
 
         <div className="mt-12 md:mt-20">
-          <div className="columns-2 gap-1.5 md:hidden">
-            {RECORDS.map((record) => (
-              <div key={record.id} className="mb-1.5 break-inside-avoid">
-                <RecordSleeve record={record} meta={false} />
-              </div>
-            ))}
+          <div className="grid grid-cols-4 items-start gap-1.5 md:hidden">
+            {[
+              ["anthrax-spreading-the-disease", "col-span-2"],
+              ["blondie-blondie", "col-span-1"],
+              ["deftones-white-pony", "col-span-1"],
+              ["iron-maiden-the-number-of-the-beast", "col-span-1"],
+              ["korn-follow-the-leader", "col-span-2"],
+              ["led-zeppelin-iv", "col-span-1"],
+              ["the-strokes-is-this-it", "col-span-1"],
+              ["rolling-stones-some-girls", "col-span-1"],
+              ["radiohead-ok-computer", "col-span-2"],
+              ["pink-floyd-dark-side", "col-span-1"],
+              ["pantera-vulgar-display", "col-span-1"],
+              ["alice-in-chains-facelift", "col-span-2"],
+            ].map(([id, span]) => {
+              const record = recordsById[id];
+              if (!record) return null;
+              return (
+                <div key={id} className={span}>
+                  <RecordSleeve record={record} meta={false} />
+                </div>
+              );
+            })}
           </div>
 
           <div className="mx-auto hidden max-w-[1240px] grid-cols-12 items-start gap-1.5 md:grid">
