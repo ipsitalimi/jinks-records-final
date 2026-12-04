@@ -21,8 +21,13 @@ function RecordsPage() {
   const { openRecord, add, openSearch } = useSite();
 
   return (
-    <div className="bg-[#0d0d0d] pb-16 pt-24 md:pb-24 md:pt-28">
-      <div className="mx-auto max-w-[1600px] px-4 md:px-8">
+    <div className="relative isolate min-h-screen bg-[#0d0d0d] pb-16 pt-24 md:pb-24 md:pt-28">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 bg-center bg-no-repeat [background-size:auto_100vh] md:[background-size:cover]"
+        style={{ backgroundImage: "url('/images/records-plaid-bg.webp')" }}
+      />
+      <div className="relative z-10 mx-auto max-w-[1600px] px-4 md:px-8">
         <div className="flex flex-col gap-6 border-b border-ivory/20 pb-6 md:flex-row md:items-end md:justify-between">
           <div>
             <div className="flex items-center gap-3">
