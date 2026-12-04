@@ -52,16 +52,41 @@ export function OffTheShelf() {
         </div>
 
         <div className="mt-8 md:mt-14">
-          <div className="-mx-4 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:hidden">
-            {RECORDS.filter((record) => record.id !== "alice-in-chains-facelift").map((record, index) => (
-              <div
-                key={record.id}
-                className={cn(
-                  "w-[54vw] max-w-[230px] flex-none snap-start",
-                  index % 4 === 0 ? "pt-0" : index % 4 === 1 ? "pt-5" : index % 4 === 2 ? "pt-2" : "pt-7"
-                )}
-              >
-                <RecordSleeve record={record} meta={false} />
+          <div className="grid grid-cols-10 items-start gap-1.5 md:hidden">
+            {[
+              {
+                span: "col-span-3",
+                items: [
+                  "anthrax-spreading-the-disease",
+                  "iron-maiden-the-number-of-the-beast",
+                  "rolling-stones-some-girls",
+                  "pantera-vulgar-display",
+                ],
+              },
+              {
+                span: "col-span-4",
+                items: [
+                  "korn-follow-the-leader",
+                  "deftones-white-pony",
+                  "radiohead-ok-computer",
+                ],
+              },
+              {
+                span: "col-span-3",
+                items: [
+                  "blondie-blondie",
+                  "led-zeppelin-iv",
+                  "the-strokes-is-this-it",
+                  "pink-floyd-dark-side",
+                ],
+              },
+            ].map((column, index) => (
+              <div key={index} className={cn("flex min-w-0 flex-col gap-1.5", column.span)}>
+                {column.items.map((id) => {
+                  const record = recordsById[id];
+                  if (!record) return null;
+                  return <RecordSleeve key={id} record={record} meta={false} />;
+                })}
               </div>
             ))}
           </div>
