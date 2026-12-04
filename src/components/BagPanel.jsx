@@ -2,6 +2,10 @@ import { useEffect } from "react";
 import { Minus, Plus, X } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { recordsById } from "@/data/records";
+import { FEATURED } from "@/data/featured";
+
+const featuredById = Object.fromEntries(FEATURED.map((record) => [record.id, record]));
+const productById = (id) => recordsById[id] ?? featuredById[id];
 import { formatPrice, useSite } from "@/lib/store";
 
 export function BagPanel() {
@@ -73,7 +77,7 @@ export function BagPanel() {
             <div className="flex-1 overflow-y-auto px-5">
               <ul>
                 {bag.map((line) => {
-                  const record = recordsById[line.id];
+                  const record = productById(line.id);
                   if (!record) return null;
                   return (
                     <li key={line.id} className="flex gap-4 border-b border-ivory/10 py-4">
