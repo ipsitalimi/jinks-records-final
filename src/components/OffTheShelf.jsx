@@ -33,8 +33,8 @@ const COLLAGE = [
 export function OffTheShelf() {
   return (
     <section id="crate" className="relative border-t border-ivory/10 bg-[#0d0d0d]">
-      <div className="mx-auto max-w-[1600px] px-4 py-20 md:px-8 md:py-28">
-        <div className="flex flex-col gap-6 border-b border-ivory/15 pb-6 md:flex-row md:items-end md:justify-between">
+      <div className="mx-auto max-w-[1600px] px-4 py-14 md:px-8 md:py-20">
+        <div className="flex flex-col gap-4 border-b border-ivory/15 pb-5 md:flex-row md:items-end md:justify-between">
           <div>
             <div className="flex items-center gap-3">
               <span className="meta text-ivory/40">SECTION 01</span>
@@ -51,43 +51,17 @@ export function OffTheShelf() {
           </p>
         </div>
 
-        <div className="mt-12 md:mt-20">
-          <div className="grid grid-cols-10 items-start gap-1.5 md:hidden">
-            {[
-              {
-                span: "col-span-3",
-                items: [
-                  "anthrax-spreading-the-disease",
-                  "iron-maiden-the-number-of-the-beast",
-                  "rolling-stones-some-girls",
-                  "pantera-vulgar-display",
-                ],
-              },
-              {
-                span: "col-span-4",
-                items: [
-                  "korn-follow-the-leader",
-                  "deftones-white-pony",
-                  "radiohead-ok-computer",
-                  "alice-in-chains-facelift",
-                ],
-              },
-              {
-                span: "col-span-3",
-                items: [
-                  "blondie-blondie",
-                  "led-zeppelin-iv",
-                  "the-strokes-is-this-it",
-                  "pink-floyd-dark-side",
-                ],
-              },
-            ].map((column, index) => (
-              <div key={index} className={cn("flex min-w-0 flex-col gap-1.5", column.span)}>
-                {column.items.map((id) => {
-                  const record = recordsById[id];
-                  if (!record) return null;
-                  return <RecordSleeve key={id} record={record} meta={false} />;
-                })}
+        <div className="mt-8 md:mt-14">
+          <div className="-mx-4 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:hidden">
+            {RECORDS.filter((record) => record.id !== "alice-in-chains-facelift").map((record, index) => (
+              <div
+                key={record.id}
+                className={cn(
+                  "w-[54vw] max-w-[230px] flex-none snap-start",
+                  index % 4 === 0 ? "pt-0" : index % 4 === 1 ? "pt-5" : index % 4 === 2 ? "pt-2" : "pt-7"
+                )}
+              >
+                <RecordSleeve record={record} meta={false} />
               </div>
             ))}
           </div>
@@ -105,7 +79,7 @@ export function OffTheShelf() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-4 border-t border-ivory/10 pt-5 md:mt-24 md:flex-row md:items-center md:justify-between">
+        <div className="mt-10 flex flex-col gap-4 border-t border-ivory/10 pt-5 md:mt-16 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <span className="meta text-ivory/35">
               {RECORDS.length} sleeves · rock / alternative / progressive
