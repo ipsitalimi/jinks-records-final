@@ -1,6 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { recordsById } from "@/data/records";
 import { postersById } from "@/data/posters";
+import { FEATURED } from "@/data/featured";
+
+const featuredById = Object.fromEntries(FEATURED.map((record) => [record.id, record]));
+const productById = (id) => recordsById[id] ?? featuredById[id];
 
 const BAG_KEY = "jinks.bag.v1";
 
@@ -22,7 +26,7 @@ export function SiteProvider({ children }) {
         if (Array.isArray(parsed)) {
           setBag(
             parsed.filter(
-              (line) => line && recordsById[line.id] && Number(line.qty) > 0
+              (line) => line && productById(line.id) && Number(line.qty) > 0
             ).map((line) => ({ id: line.id, qty: Math.min(9, Number(line.qty)) }))
           );
         }
@@ -70,7 +74,7 @@ export function SiteProvider({ children }) {
 
   const count = bag.reduce((total, line) => total + line.qty, 0);
   const subtotal = bag.reduce(
-    (total, line) => total + (recordsById[line.id]?.price ?? 0) * line.qty,
+    (total, line) => total + (productById(line.id)?.price ?? 0) * line.qty,
     0
   );
 
@@ -80,11 +84,11 @@ export function SiteProvider({ children }) {
       count,
       subtotal,
       add,
+      openBag: () => setBagOpen(true),
       setQty,
       remove,
       clear,
       bagOpen,
-      openBag: () => setBagOpen(true),
       closeBag: () => setBagOpen(false),
       searchOpen,
       openSearch: () => setSearchOpen(true),
