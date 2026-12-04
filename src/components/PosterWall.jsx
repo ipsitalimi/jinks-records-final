@@ -4,23 +4,15 @@ import { POSTERS } from "@/data/posters";
 import { useSite } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
-const ROWS = [
-  ["p-anthrax-86", "p-blondie-80", "p-jinks-night-04"],
-  ["p-deftones-00", "p-iron-maiden-82", "p-archive-print-07"],
-  ["p-korn-98", "p-led-zeppelin-71"],
-];
-
-const ROW_OFFSET = ["md:pl-[3%]", "md:pr-[4%]", "md:pl-[10%]"];
-
 const LAYOUT = {
-  "p-anthrax-86": "z-20 md:w-[30%] md:-rotate-[1.5deg]",
-  "p-blondie-80": "z-30 md:w-[26%] md:-ml-[4%] md:mt-[3%] md:rotate-[1deg]",
-  "p-jinks-night-04": "z-10 md:w-[24%] md:-ml-[3%] md:mt-[1%] md:-rotate-[0.7deg]",
-  "p-deftones-00": "z-10 md:w-[24%] md:rotate-[0.8deg]",
-  "p-iron-maiden-82": "z-30 md:w-[30%] md:-ml-[3%] md:mt-[2%] md:-rotate-[0.9deg]",
-  "p-archive-print-07": "z-20 md:w-[25%] md:-ml-[4%] md:rotate-[1.1deg]",
-  "p-korn-98": "z-20 md:w-[26%] md:-rotate-[0.6deg]",
-  "p-led-zeppelin-71": "z-30 md:w-[22%] md:-ml-[3%] md:mt-[5%] md:rotate-[0.9deg]",
+  "p-anthrax-86": "col-span-2 md:col-span-3",
+  "p-blondie-80": "col-span-1 md:col-span-3",
+  "p-jinks-night-04": "col-span-1 md:col-span-2",
+  "p-deftones-00": "col-span-1 md:col-span-3",
+  "p-iron-maiden-82": "col-span-2 md:col-span-3",
+  "p-archive-print-07": "col-span-1 md:col-span-2",
+  "p-korn-98": "col-span-2 md:col-span-3",
+  "p-led-zeppelin-71": "col-span-2 md:col-span-3",
 };
 
 export function PosterWall({ withHeader = true }) {
@@ -48,28 +40,14 @@ export function PosterWall({ withHeader = true }) {
           </div>
         ) : null}
 
-        <div className="mt-10 space-y-6 md:mt-16 md:space-y-4">
-          {ROWS.map((row, rowIndex) => (
-            <div
-              key={rowIndex}
-              className={cn(
-                "flex flex-wrap items-start justify-center gap-3 md:flex-nowrap md:gap-0",
-                ROW_OFFSET[rowIndex]
-              )}
-            >
-              {row.map((id) => {
-                const poster = POSTERS.find((item) => item.id === id);
-                if (!poster) return null;
-                return (
-                  <PosterPiece
-                    key={poster.id}
-                    poster={poster}
-                    className={LAYOUT[poster.id]}
-                    onOpen={() => openPoster(poster.id)}
-                  />
-                );
-              })}
-            </div>
+        <div className="mt-8 grid grid-cols-4 items-start gap-x-2 gap-y-5 sm:gap-x-3 sm:gap-y-6 md:mt-16 md:grid-cols-12 md:gap-x-4 md:gap-y-8">
+          {POSTERS.map((poster) => (
+            <PosterPiece
+              key={poster.id}
+              poster={poster}
+              className={LAYOUT[poster.id] || "col-span-1 md:col-span-3"}
+              onOpen={() => openPoster(poster.id)}
+            />
           ))}
         </div>
 
@@ -96,10 +74,10 @@ function PosterPiece({ poster, className, onOpen }) {
     <button
       type="button"
       onClick={onOpen}
-      className={cn("group relative block w-[47%] text-left sm:w-[31%]", className)}
+      className={cn("group relative block min-w-0 text-left", className)}
       aria-label={`${poster.title} — ${poster.artist}`}
     >
-      <span className="block overflow-hidden shadow-[0_26px_60px_-30px_rgba(0,0,0,0.95)] ring-1 ring-ivory/10 transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
+      <span className="block overflow-hidden ring-1 ring-ivory/10 transition-transform duration-500 ease-out group-hover:-translate-y-1 shadow-[0_18px_42px_-28px_rgba(0,0,0,0.9)]">
         <span className="block w-full" style={{ aspectRatio: String(poster.ratio) }}>
           {poster.image ? (
             <Image
@@ -113,7 +91,7 @@ function PosterPiece({ poster, className, onOpen }) {
           )}
         </span>
       </span>
-      <span className="mt-2 flex items-baseline justify-between gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-ivory/35 md:text-[9px]">
+      <span className="mt-1.5 flex min-w-0 items-baseline justify-between gap-1 font-mono text-[7px] uppercase tracking-[0.1em] text-ivory/35 sm:mt-2 sm:text-[8px] sm:tracking-[0.14em] md:text-[9px]">
         <span className="truncate">{poster.edition}</span>
         <span className="shrink-0">{poster.date}</span>
       </span>
@@ -124,12 +102,12 @@ function PosterPiece({ poster, className, onOpen }) {
 function DesignedPoster({ poster }) {
   if (poster.tone === "paper") {
     return (
-      <span className="paper-sheet torn-edge flex h-full w-full flex-col justify-between p-3 md:p-5">
-        <span className="flex items-start justify-between font-mono text-[7px] uppercase tracking-[0.2em] md:text-[8px]">
+      <span className="paper-sheet torn-edge flex h-full w-full flex-col justify-between p-2 sm:p-3 md:p-5">
+        <span className="flex items-start justify-between font-mono text-[6px] uppercase tracking-[0.15em] sm:text-[7px] md:text-[8px] md:tracking-[0.2em]">
           <span>JINKS / NIGHT SERIES</span>
           <span>04</span>
         </span>
-        <span className="display-xl block text-[clamp(1.5rem,4.2vw,2.6rem)] leading-[0.82]">
+        <span className="display-xl block text-[clamp(1.1rem,4.2vw,2.6rem)] leading-[0.82]">
           JINKS
           <br />
           NIGHT
@@ -138,7 +116,7 @@ function DesignedPoster({ poster }) {
         </span>
         <span className="block">
           <span className="block h-px w-8 bg-[#17130f]/40" />
-          <span className="mt-2 block font-heading text-[7px] uppercase leading-relaxed tracking-[0.2em] md:text-[9px]">
+          <span className="mt-2 block font-heading text-[6px] uppercase leading-relaxed tracking-[0.12em] sm:text-[7px] md:text-[9px] md:tracking-[0.2em]">
             14 FEB 2026 · BASEMENT
             <br />
             BILKER STRASSE · DÜSSELDORF
@@ -149,19 +127,19 @@ function DesignedPoster({ poster }) {
   }
 
   return (
-    <span className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-oxide p-3 text-ivory md:p-5">
-      <span className="absolute inset-3 border border-ivory/25" />
-      <span className="relative font-mono text-[7px] uppercase tracking-[0.2em] md:text-[8px]">
+    <span className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-oxide p-2 text-ivory sm:p-3 md:p-5">
+      <span className="absolute inset-2 border border-ivory/25 sm:inset-3" />
+      <span className="relative font-mono text-[6px] uppercase tracking-[0.15em] sm:text-[7px] md:text-[8px] md:tracking-[0.2em]">
         PRINT ROOM / No. 7
       </span>
-      <span className="relative display-xl block text-[clamp(1.4rem,4vw,2.3rem)] leading-[0.85]">
+      <span className="relative display-xl block text-[clamp(1rem,4vw,2.3rem)] leading-[0.85]">
         PRO
         <br />
         GRES
         <br />
         SIVE
       </span>
-      <span className="relative block font-heading text-[7px] uppercase leading-relaxed tracking-[0.2em] md:text-[9px]">
+      <span className="relative block font-heading text-[6px] uppercase leading-relaxed tracking-[0.12em] sm:text-[7px] md:text-[9px] md:tracking-[0.2em]">
         SIDE LENGTHS · TRACK COUNTS · YEARS
         <br />
         JINKS RECORDS · DÜSSELDORF
