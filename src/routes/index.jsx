@@ -3,7 +3,6 @@ import { Hero } from "@/components/Hero";
 import { OffTheShelf } from "@/components/OffTheShelf";
 import { FeaturedAlbums } from "@/components/FeaturedAlbums";
 import { ArchiveIndex } from "@/components/ArchiveIndex";
-import { AboutStatement } from "@/components/AboutStatement";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -26,7 +25,6 @@ function HomePage() {
       <OffTheShelf />
       <FeaturedAlbums />
       <ArchiveIndex />
-      <AboutStatement />
     </>
   );
 }
