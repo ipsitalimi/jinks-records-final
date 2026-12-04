@@ -52,29 +52,44 @@ export function OffTheShelf() {
         </div>
 
         <div className="mt-12 md:mt-20">
-          <div className="grid grid-cols-4 items-start gap-1.5 md:hidden">
+          <div className="grid grid-cols-10 items-start gap-1.5 md:hidden">
             {[
-              ["anthrax-spreading-the-disease", "col-span-2"],
-              ["blondie-blondie", "col-span-1"],
-              ["deftones-white-pony", "col-span-1"],
-              ["iron-maiden-the-number-of-the-beast", "col-span-1"],
-              ["korn-follow-the-leader", "col-span-2"],
-              ["led-zeppelin-iv", "col-span-1"],
-              ["the-strokes-is-this-it", "col-span-1"],
-              ["rolling-stones-some-girls", "col-span-1"],
-              ["radiohead-ok-computer", "col-span-2"],
-              ["pink-floyd-dark-side", "col-span-1"],
-              ["pantera-vulgar-display", "col-span-1"],
-              ["alice-in-chains-facelift", "col-span-2"],
-            ].map(([id, span]) => {
-              const record = recordsById[id];
-              if (!record) return null;
-              return (
-                <div key={id} className={span}>
-                  <RecordSleeve record={record} meta={false} />
-                </div>
-              );
-            })}
+              {
+                span: "col-span-3",
+                items: [
+                  "anthrax-spreading-the-disease",
+                  "iron-maiden-the-number-of-the-beast",
+                  "rolling-stones-some-girls",
+                  "pantera-vulgar-display",
+                ],
+              },
+              {
+                span: "col-span-4",
+                items: [
+                  "korn-follow-the-leader",
+                  "deftones-white-pony",
+                  "radiohead-ok-computer",
+                  "alice-in-chains-facelift",
+                ],
+              },
+              {
+                span: "col-span-3",
+                items: [
+                  "blondie-blondie",
+                  "led-zeppelin-iv",
+                  "the-strokes-is-this-it",
+                  "pink-floyd-dark-side",
+                ],
+              },
+            ].map((column, index) => (
+              <div key={index} className={cn("flex min-w-0 flex-col gap-1.5", column.span)}>
+                {column.items.map((id) => {
+                  const record = recordsById[id];
+                  if (!record) return null;
+                  return <RecordSleeve key={id} record={record} meta={false} />;
+                })}
+              </div>
+            ))}
           </div>
 
           <div className="mx-auto hidden max-w-[1240px] grid-cols-12 items-start gap-1.5 md:grid">
